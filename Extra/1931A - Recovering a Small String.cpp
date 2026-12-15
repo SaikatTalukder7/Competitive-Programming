@@ -1,33 +1,23 @@
 #include <bits/stdc++.h>
 using namespace std;
-
-int main()
-{
+int main(){
     int t;
-    cin >> t;
-
-    while (t--)
-    {
-        int n;
-        cin >> n;
-
-        int a = 1, b = 1, c = 1;
-        n -= 3;
-
-        int x = min(n, 25);
-        c += x;
-        n -= x;
-
-        x = min(n, 25);
-        b += x;
-        n -= x;
-
-        a += n;
-
-        cout << char(a + 'a' - 1)
-             << char(b + 'a' - 1)
-             << char(c + 'a' - 1) << '\n';
+    cin>>t;
+    while(t--){
+        int n,x,y;
+        cin>>n>>x>>y;
+        map<pair<int,int>,int>mp;
+        long long ans=0;
+        for(int i=0;i<n;i++){
+            int a;
+            cin>>a;
+            int rx=a%x;
+            int ry=a%y;
+            int nx=(x-rx)%x;
+            ans+=mp[{nx,ry}];
+            mp[{rx,ry}]++;
+        }
+        cout<<ans<<'\n';
     }
-
     return 0;
 }
