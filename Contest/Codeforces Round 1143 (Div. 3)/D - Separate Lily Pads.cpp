@@ -10,14 +10,16 @@ void saikat(){
         mp[x]++;
     }
     long long ans=0;
-    for(auto it=mp.begin();it!=mp.end();it++){
+    while(!mp.empty()){
+        auto it=mp.begin();
         long long x=it->first;
         long long c=it->second;
+        mp.erase(it);
         if(c>1){
             long long extra=c-1;
             ans+=extra;
-            long long nxt=x+(x&(-x));
-            mp[nxt]+=extra;
+            long long p=x&(-x);
+            mp[x+p]+=extra;
         }
     }
     cout<<ans<<endl;
